@@ -1,0 +1,166 @@
+.stack.winner-in {
+  border-color: var(--gold);
+  background: #35392b;
+  box-shadow: inset 0 0 0 1px #e9b66e33;
+}
+.msg.bust-in { border-inline-start-color: #eb9b86; }
+.msg.win-in { border-inline-start-color: var(--gold-light); background: #3a3d2c; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-out: cubic-bezier(.22, 1, .36, 1);
+    --motion-settle: cubic-bezier(.2, .75, .25, 1);
+    --motion-quick: 140ms;
+  }
+
+  #menu.view-enter > .landing {
+    animation: view-rise 320ms var(--motion-out);
+  }
+  #game.view-enter > :where(.game-heading, .stacks),
+  #game.view-enter :where(.tray, .tile-board) {
+    animation: view-fade 280ms var(--motion-out);
+  }
+  @keyframes view-rise {
+    from { opacity: .72; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes view-fade { from { opacity: .58; } to { opacity: 1; } }
+
+  dialog[open] { animation: dialog-arrive 220ms var(--motion-out); }
+  dialog[open]::backdrop { animation: backdrop-arrive 180ms ease-out; }
+  .rule-card[open] .rule-body { animation: view-rise 200ms var(--motion-out); }
+  @keyframes dialog-arrive {
+    from { opacity: 0; scale: .97; translate: 0 10px; }
+    to { opacity: 1; scale: 1; translate: 0 0; }
+  }
+  @keyframes backdrop-arrive { from { opacity: 0; } to { opacity: 1; } }
+
+  @supports (transition-behavior: allow-discrete) {
+    dialog {
+      opacity: 0;
+      scale: .97;
+      translate: 0 10px;
+      transition: opacity 180ms ease, scale 210ms var(--motion-out),
+        translate 210ms var(--motion-out), display 210ms allow-discrete, overlay 210ms allow-discrete;
+    }
+    dialog[open] { opacity: 1; scale: 1; translate: 0 0; animation: none; }
+    dialog::backdrop {
+      opacity: 0;
+      transition: opacity 180ms ease, display 210ms allow-discrete, overlay 210ms allow-discrete;
+    }
+    dialog[open]::backdrop { opacity: 1; animation: none; }
+
+    @starting-style {
+      dialog[open] { opacity: 0; scale: .97; translate: 0 10px; }
+      dialog[open]::backdrop { opacity: 0; }
+    }
+  }
+
+  .die.tumbling {
+    --throw-start: -25deg;
+    --throw-peak: 28deg;
+    --throw-bank: -12deg;
+    animation: die-throw 450ms var(--delay, 0ms) var(--motion-settle) both;
+  }
+  .die.tumbling:nth-child(even) {
+    --throw-start: 26deg;
+    --throw-peak: -29deg;
+    --throw-bank: 13deg;
+  }
+  @keyframes die-throw {
+    0% { opacity: .52; transform: translate(var(--drift, -13px), -13px) rotate(var(--throw-start)) scale(.86); }
+    35% { opacity: 1; transform: translate(2px, -7px) rotate(var(--throw-peak)) scale(1.07); }
+    62% { transform: translate(0, 2px) rotate(var(--throw-bank)) scale(.96); }
+    82% { transform: translate(0, -3px) rotate(4deg) scale(1.02); }
+    100% { transform: translate(0, 0) rotate(0) scale(1); }
+  }
+
+  .dice-group.roll-arrival {
+    animation: dice-land 210ms var(--group-delay, 0ms) var(--motion-out) backwards;
+  }
+  .die.just-kept {
+    animation: die-keep 250ms var(--keep-delay, 0ms) var(--motion-out) backwards;
+  }
+  .sum.sum-in b { display: inline-block; animation: total-change 250ms var(--motion-out); }
+  @keyframes dice-land {
+    from { opacity: .6; transform: translateY(-4px) scale(.95); }
+    60% { opacity: 1; transform: translateY(1px) scale(1.01); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes die-keep {
+    from { opacity: .56; transform: translateY(-11px) scale(.88); }
+    70% { opacity: 1; transform: translateY(1px) scale(1.035); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes total-change { 38% { scale: 1.18; } }
+
+  .tile.offer-in { animation: offer-stone 380ms var(--motion-out); }
+  .offer-card.offer-in { animation: offer-arrive 280ms var(--motion-out); }
+  .tile.just-claimed { animation: stone-place 340ms var(--motion-out); }
+  .tile.just-returned { animation: stone-place 340ms var(--motion-out); }
+  .tile.just-turned { animation: stone-turn-over 360ms var(--motion-out); }
+  .tile.just-lifted { animation: empty-slot 230ms ease-out; }
+  @keyframes offer-stone {
+    from { translate: 0 2px; scale: .96; }
+    57% { translate: 0 -3px; scale: 1.035; }
+    to { translate: 0 0; scale: 1; }
+  }
+  @keyframes offer-arrive {
+    from { opacity: .45; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes stone-place {
+    from { opacity: .45; transform: translateY(-7px) rotate(-7deg) scale(.88); }
+    72% { opacity: 1; transform: translateY(1px) rotate(1deg) scale(1.035); }
+    to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+  }
+  @keyframes stone-turn-over {
+    from { opacity: .45; transform: perspective(260px) rotateY(-80deg); }
+    to { opacity: 1; transform: perspective(260px) rotateY(0); }
+  }
+  @keyframes empty-slot { from { opacity: .35; } to { opacity: 1; } }
+
+  .stack.turn-in { animation: new-turn-stack 440ms var(--motion-out); }
+  .turn-label.turn-in { animation: view-rise 280ms var(--motion-out); }
+  .turn-label.turn-in::before { animation: turn-dot 430ms var(--motion-out); }
+  .stack.score-up .score { animation: score-gain 420ms var(--motion-out); }
+  .stack.score-down .score { animation: score-loss 350ms var(--motion-out); }
+  .stack.winner-in { animation: new-turn-stack 570ms var(--motion-out); }
+  .msg.turn-message-in { animation: view-fade 240ms var(--motion-out); }
+  .msg.bust-in { animation: turn-bust 420ms var(--motion-out); }
+  .msg.win-in { animation: win-arrive 550ms var(--motion-out); }
+  @keyframes new-turn-stack {
+    from { border-color: var(--line-soft); }
+    42% { border-color: var(--gold-light); }
+  }
+  @keyframes turn-dot { 45% { scale: 1.5; } }
+  @keyframes score-gain { 45% { scale: 1.14; translate: 0 -3px; } }
+  @keyframes score-loss { 40% { color: #ffbaaa; translate: 0 3px; } }
+  @keyframes turn-bust {
+    from { background-color: #543930; }
+    18% { translate: -3px 0; }
+    42% { translate: 3px 0; }
+    67% { translate: -1px 0; }
+    to { translate: 0 0; }
+  }
+  @keyframes win-arrive {
+    from { opacity: .5; translate: 0 12px; }
+    48% { opacity: 1; background-color: #51472c; }
+    to { translate: 0 0; }
+  }
+
+  .quiet-button, .dice-group, button.tile.hit, .offer-card {
+    transition: background-color var(--motion-quick), border-color var(--motion-quick),
+      translate var(--motion-quick) var(--motion-out), scale var(--motion-quick) var(--motion-out);
+  }
+  .quiet-button:active,
+  .dice-group:enabled:active,
+  button.tile.hit:active,
+  .offer-card:active { scale: .96; translate: 0 1px; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .dice-group:enabled:hover { translate: 0 -1px; }
+  button.tile.hit:hover { translate: 0 -1px; }
+  .quiet-button:hover { translate: 0 -1px; }
+}

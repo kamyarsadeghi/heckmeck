@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#132821">
+  <script src="heckmeck-theme.js"></script>
+  <meta name="description" content="هک مک، بازی تاس و سنگ‌های کرم کبابی برای بازی با کامپیوتر یا دورهمی دو تا هفت نفره.">
+  <title>هک مک | بازی کرم کبابی</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="heckmeck.css">
+  <link rel="stylesheet" href="heckmeck-motion.css">
+  <link rel="stylesheet" href="heckmeck-tutorial.css">
+  <link rel="stylesheet" href="heckmeck-theme.css">
+  <script src="heckmeck-tutorial.js" defer></script>
+  <script src="heckmeck.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-dice" viewBox="0 0 32 32">
+    <g transform="rotate(-12 16 16)">
+      <rect x="6" y="6" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="11.5" cy="11.5" r="1.7" fill="currentColor"/>
+      <circle cx="16" cy="16" r="1.7" fill="currentColor"/>
+      <circle cx="20.5" cy="20.5" r="1.7" fill="currentColor"/>
+    </g>
+  </symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24">
+    <path d="M12 6v14M12 6C9 4 6 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-computer" viewBox="0 0 24 24">
+    <path d="M8 20h8m-4-4v4M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-people" viewBox="0 0 24 24">
+    <path d="M15 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1m18 0v-1a4 4 0 0 0-3-3.9M16 5.2a3.5 3.5 0 0 1 0 6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+  <symbol id="icon-grill" viewBox="0 0 24 24">
+    <path d="M4 13h16c-.7 3-3.7 5-8 5s-7.3-2-8-5Zm5 5-1 3m7-3 1 3M8 10c-1.5-1.2 1.3-2 .7-3.5m3.3 3.5C10.6 8.3 14 7.2 12.6 5m3.8 5c-1.2-1.2 1.2-2 .8-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-home" viewBox="0 0 24 24">
+    <path d="M3.5 10.5 12 3l8.5 7.5M6 9v11h12V9m-8 11v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-theme" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-install" viewBox="0 0 24 24">
+    <path d="M11 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14m-8 3.5h2M17 3v8m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<main class="app">
+  <section id="menu" aria-labelledby="home-title">
+    <header class="masthead">
+      <a class="brand" href="heckmeck.html">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#icon-dice"/></svg></span>
+        <span>هک مک</span>
+      </a>
+      <div class="header-actions">
+        <button class="quiet-button theme-button" type="button" data-theme-settings aria-label="تنظیم تم" title="تنظیم تم" aria-haspopup="dialog" aria-controls="theme-dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-theme"/></svg>
+        </button>
+        <a class="quiet-button" href="#rules">
+          <svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>
+          راهنمای بازی
+        </a>
+      </div>
+    </header>
+
+    <div class="landing">
+      <div class="intro">
+        <div class="intro-text">
+          <p class="eyebrow">بازی تاس برای ۲ تا ۷ نفر</p>
+          <h1 id="home-title">هک مک</h1>
+          <p class="tagline">تاس بریز، کرم جمع کن!</p>
+          <p class="intro-copy">با انتخاب تاس‌های هم‌شکل از منقل سنگ بردار. هرکی تا آخر بازی کرم بیشتری جمع کنه، برنده‌ست.</p>
+        </div>
+        <div class="start-options">
+          <button class="b primary start-ai" id="m-ai" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-computer"/></svg>
+            بازی با کامپیوتر
+          </button>
+          <div class="local" role="group" aria-labelledby="local-title">
+            <span id="local-title">
+              <svg class="icon" aria-hidden="true"><use href="#icon-people"/></svg>
+              بازی روی یک دستگاه
+            </span>
+            <div class="counts">
+              <button type="button" class="b secondary" data-n="2">۲ نفر</button>
+              <button type="button" class="b secondary" data-n="3">۳ نفر</button>
+              <button type="button" class="b secondary" data-n="4">۴ نفر</button>
+              <button type="button" class="b secondary" data-n="5">۵ نفر</button>
+              <button type="button" class="b secondary" data-n="6">۶ نفر</button>
+              <button type="button" class="b secondary" data-n="7">۷ نفر</button>
+            </div>
+          </div>
+          <button class="quiet-button install-button" id="install-app" type="button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-install"/></svg>
+            نصب بازی روی گوشی
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img class="hero-art" src="chickens-cinematic.jpg" width="1536" height="1024" fetchpriority="high" alt="سه مرغ با پرهای سفید، حنایی و خاکستری دور میز چوبی به تاس‌های در حال افتادن نگاه می‌کنند.">
+      </div>
+    </div>
+
+    <section class="rules-section" id="rules" aria-labelledby="rules-title">
+      <div class="rules-intro">
+        <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></span>
+        <h2 id="rules-title">راهنمای بازی</h2>
+        <p>از پرتاب اول تا شمردن کرم‌ها در پایان بازی.</p>
+      </div>
+      <div class="rules-list" id="rules-content">
+        <details class="rule-card">
+          <summary><span>هدف بازی چیه؟</span></summary>
+          <div class="rule-body">
+            <p>تا آخر بازی هرچه بیشتر کرم کبابی جمع کن. روی منقل ۱۶ سنگ با شماره‌های ۲۱ تا ۳۶ داریم. عدد بالای سنگ برای گرفتنشه و تعداد کرم‌های پایینش برای امتیاز آخر بازیه.</p>
+            <p>در بازی رومیزی، کم‌سن‌ترین بازیکن شروع می‌کنه و نوبت‌ها ساعت‌گرد می‌چرخن. روی یک دستگاه، نوبت‌ها به همون ترتیبی می‌چرخن که اسم‌ها رو وارد می‌کنین.</p>
+          </div>
+        </details>
+        <details class="rule-card">
+          <summary><span>تاس‌ها رو چطور بردارم؟</span></summary>
+          <div class="rule-body">
+            <p>نوبتت رو با ۸ تاس شروع کن. بعد از هر پرتاب، یک وجه انتخاب کن و همهٔ تاس‌هایی رو که همون وجه رو نشون می‌دن بردار. مثلاً اگه سه تا ۴ اومده و ۴ رو انتخاب می‌کنی، هر سه تا رو برمی‌داری.</p>
+            <p>اگه ادامه بدی، فقط تاس‌های باقی‌مونده رو می‌ریزی. هر وجه رو در یک نوبت فقط یک بار می‌تونی انتخاب کنی. هر تاس کرم ۵ تا به مجموع تاس‌ها اضافه می‌کنه و می‌تونی وجه کرم و وجه عدد ۵ رو در دو پرتاب جداگانه برداری.</p>
+          </div>
+        </details>
+        <details class="rule-card">
+          <summary><span>کی می‌تونم یک سنگ بگیرم؟</span></summary>
+          <div class="rule-body">
+            <p>برای گرفتن سنگ، مجموعت باید دست‌کم ۲۱ باشه و بین تاس‌هایی که برداشتی حداقل یک کرم باشه. وقتی تصمیم گرفتی بایستی یا همهٔ تاس‌هات رو برداشتی، مجموعت مشخص می‌کنه کدوم سنگ بهت می‌رسه.</p>
+            <ol>
+              <li>اگه شمارهٔ یکی از سنگ‌های رو‌به‌بالای منقل دقیقاً با مجموعت یکیه، همون رو بردار.</li>
+              <li>اگه اون شماره روی سنگ بالای دستهٔ یک حریفه، می‌تونی همون سنگ رو ازش بدزدی.</li>
+              <li>اگه شمارهٔ دقیق هیچ‌کدوم از این دو جا نیست، بزرگ‌ترین شمارهٔ کمتر از مجموعت رو از بین سنگ‌های رو‌به‌بالای منقل بردار. اگه چنین سنگی پیدا نشه، نوبتت می‌سوزه.</li>
+            </ol>
+            <p>اگه دیگه تاسی برای پرتاب نداری، باید نوبت رو با همین مجموع تموم کنی. سنگی که می‌گیری می‌ره بالای دسته‌ات. برای دزدیدن فقط سنگ بالای دستهٔ حریف در دسترسه.</p>
+          </div>
+        </details>
+        <details class="rule-card">
+          <summary><span>یک نوبت رو با هم مرور کنیم</span></summary>
+          <div class="rule-body">
+            <p>پرتاب اول سه تا ۵ برمی‌داری و مجموع تاس‌ها می‌شه ۱۵. باقی تاس‌ها رو دوباره می‌ریزی و دو تاس کرم برمی‌داری. مجموع می‌شه ۲۵. سه تاس باقی‌مونده رو دوباره می‌ریزی و یک ۴ برمی‌داری تا به ۲۹ برسی.</p>
+            <p>حالا می‌تونی با ۲۹ تموم کنی. اگه ۲۹ رو‌به‌بالا روی منقله، برش می‌داری. اگه بالای دستهٔ حریفه، ازش می‌دزدی. اگه هیچ‌کدوم نیست و ۲۸ هنوز روی منقله، ۲۸ بهت می‌رسه. می‌تونی با دو تاس باقی‌مونده هم دوباره شانست رو امتحان کنی.</p>
+          </div>
+        </details>
+        <details class="rule-card">
+          <summary><span>اگه نوبتم بسوزه چی می‌شه؟</span></summary>
+          <div class="rule-body">
+            <p>اگه همهٔ وجه‌های یک پرتاب رو قبلاً در همین نوبت برداشته باشی، نوبتت می‌سوزه. وقتی هم نوبت رو بدون کرم یا بدون امکان گرفتن سنگ تموم کنی، همین اتفاق می‌افته.</p>
+            <p>اگه سنگ داری، سنگ بالای دسته‌ات رو رو‌به‌بالا به منقل برگردون. بعد سنگ رو‌به‌بالایی که بزرگ‌ترین شماره رو داره برگردون تا از دسترس خارج بشه. اگه سنگی که پس دادی خودش بزرگ‌ترین شمارهٔ رو‌به‌بالای منقل باشه، همون باز می‌مونه و هیچ سنگی از دسترس خارج نمی‌شه. اگه سنگی برای پس دادن نداری، منقل دست‌نخورده می‌مونه.</p>
+          </div>
+        </details>
+        <details class="rule-card">
+          <summary><span>بازی کی تموم می‌شه و کی می‌بره؟</span></summary>
+          <div class="rule-body">
+            <p>وقتی هیچ سنگ رو‌به‌بالایی روی منقل نمونه، بازی تمومه. کرم‌های روی همهٔ سنگ‌های دسته‌ات رو بشمار. هرکس کرم بیشتری داشته باشه برنده‌ست. اگه در تعداد کرم‌ها مساوی باشین، برنده کسیه که سنگ با بزرگ‌ترین شماره رو در دسته‌اش داشته باشه.</p>
+          </div>
+        </details>
+        <a class="rules-source" href="Heckmeck_Persian.pdf" target="_blank" rel="noopener noreferrer">دفترچهٔ فارسی بازی (PDF)</a>
+      </div>
+    </section>
+  </section>
+
+  <section id="game" hidden aria-labelledby="game-title">
+    <header class="masthead">
+      <span class="brand">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#icon-dice"/></svg></span>
+        <span>هک مک</span>
+      </span>
+      <div class="header-actions">
+        <button class="quiet-button theme-button" type="button" data-theme-settings aria-label="تنظیم تم" title="تنظیم تم" aria-haspopup="dialog" aria-controls="theme-dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-theme"/></svg>
+        </button>
+        <button class="quiet-button" id="game-rules" type="button" aria-label="راهنما">
+          <svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>
+          <span class="mobile-hide-label">راهنما</span>
+        </button>
+        <button class="quiet-button" id="menuBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>
+          منوی اصلی
+        </button>
+      </div>
+    </header>
+
+    <div class="game-heading">
+      <h1 id="game-title" tabindex="-1">میز بازی</h1>
+      <p class="turn-label" id="turnLabel" role="status"></p>
+    </div>
+    <div class="stacks" id="stacks" aria-label="امتیاز بازیکنان"></div>
+
+    <div class="game-grid">
+      <section class="dice-panel panel" aria-labelledby="dice-title">
+        <div class="panel-heading">
+          <div class="panel-label">
+            <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg></span>
+            <div>
+              <h2 id="dice-title">تاس‌های نوبت</h2>
+              <p class="panel-meta" id="diceCount"></p>
+            </div>
+          </div>
+          <p class="sum" id="sum" aria-live="polite"></p>
+        </div>
+        <div class="tray">
+          <div class="tray-heading">
+            <h3 id="rolled-title">پرتاب فعلی</h3>
+            <span id="rollHint"></span>
+          </div>
+          <div class="dice rolled" id="rolled" role="group" aria-labelledby="rolled-title"></div>
+        </div>
+        <div class="kept-area">
+          <h3 id="kept-title">تاس‌های برداشته‌شده</h3>
+          <div class="dice kept" id="kept" role="group" aria-labelledby="kept-title"></div>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+        <div class="bust-notices" id="bustNotices" role="log" aria-label="نوبت‌های سوخته" hidden></div>
+        <div class="actions" id="actions" role="group" aria-label="کارهای نوبت">
+          <div class="mobile-offer" id="mobile-offer" hidden></div>
+          <button class="b primary" id="roll" type="button">پرتاب تاس</button>
+          <button class="b secondary claim-action" id="claimBtn" type="button" hidden>برداشتن سنگ</button>
+          <button class="b secondary" id="pass" type="button" hidden>پایان نوبت بدون سنگ</button>
+          <button class="b primary" id="again" type="button" hidden>بازی تازه</button>
+        </div>
+      </section>
+
+      <section class="tiles-panel panel" aria-labelledby="tiles-title">
+        <div class="panel-heading">
+          <div class="panel-label">
+            <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#icon-grill"/></svg></span>
+            <div>
+              <h2 id="tiles-title">منقل کرم‌های کبابی</h2>
+              <p class="panel-meta" id="tilesCount"></p>
+            </div>
+          </div>
+        </div>
+        <div class="tile-board">
+          <div class="tiles" id="tiles"></div>
+        </div>
+        <p class="tile-guide">
+          <img class="worm" src="worm-mascot.png" alt="" width="22" height="18">
+          عدد بالا شمارهٔ سنگه. تعداد کرم‌های پایین، امتیاز سنگ در پایان بازیه.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <dialog class="results-dialog" id="results-dialog" aria-labelledby="result-title" aria-describedby="result-copy">
+    <header class="result-header">
+      <div class="result-medallion">
+        <img src="worm-mascot.png" alt="" width="82" height="82">
+      </div>
+      <h2 id="result-title"></h2>
+      <p id="result-copy"></p>
+    </header>
+    <ol class="result-scores" id="result-scores" aria-label="امتیاز نهایی بازیکن‌ها"></ol>
+    <p class="result-note" id="result-tiebreak" hidden></p>
+    <p class="result-note result-encouragement" id="result-encouragement" hidden></p>
+    <div class="result-actions">
+      <button class="b primary" id="result-restart" type="button" autofocus>دوباره بازی کن</button>
+      <form method="dialog"><button class="b secondary" type="submit">دیدن میز بازی</button></form>
+    </div>
+  </dialog>
+
+  <dialog class="setup-dialog" id="local-setup" aria-labelledby="setup-title">
+    <form id="setup-form">
+      <h2 id="setup-title"></h2>
+      <p class="dialog-intro">اسم‌ها رو به ترتیب نوبت وارد کنین. طبق قانون بازی، جوون‌ترین بازیکن شروع می‌کنه.</p>
+      <div class="name-fields" id="name-fields"></div>
+      <div class="setup-actions">
+        <button class="b primary" type="submit">شروع بازی</button>
+        <button class="b secondary" type="button" id="setup-cancel">انصراف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="rules-dialog" id="rules-dialog" aria-labelledby="dialog-rules-title">
+    <div class="dialog-heading">
+      <h2 id="dialog-rules-title">راهنمای بازی</h2>
+      <form method="dialog"><button class="quiet-button" type="submit">بستن</button></form>
+    </div>
+    <button class="quiet-button replay-tutorial" type="button" id="replay-tutorial">آموزش مرحله‌به‌مرحله</button>
+    <div class="rules-list" id="dialog-rules-content"></div>
+  </dialog>
+
+  <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-heading">
+      <h2 id="install-title">نصب هک‌مک</h2>
+      <form method="dialog"><button class="quiet-button" type="submit">بستن</button></form>
+    </div>
+    <div class="install-help">
+      <p><strong>اندروید</strong> در منوی Chrome روی «نصب برنامه» یا «افزودن به صفحهٔ اصلی» بزن.</p>
+      <p><strong>آیفون</strong> در Safari منوی اشتراک‌گذاری رو باز کن و «افزودن به صفحهٔ اصلی» رو بزن. اگر «باز کردن به‌صورت وب‌اپ» رو دیدی، روشنش کن.</p>
+    </div>
+    <p class="install-status" id="install-status" role="status"></p>
+  </dialog>
+</main>
+</body>
+</html>
