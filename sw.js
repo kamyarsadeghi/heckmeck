@@ -1,7 +1,8 @@
 const scope = self.registration.scope;
 const cachePrefix = `heckmeck-pwa:${scope}:`;
-const cacheName = `${cachePrefix}5`;
+const cacheName = `${cachePrefix}6`;
 const appUrl = new URL("heckmeck.html", scope).href;
+const rulebookUrl = new URL("Heckmeck_Persian.pdf", scope).href;
 const pageUrls = new Set(["", "index.html", "heckmeck", "heckmeck.html"].map(path => new URL(path, scope).href));
 const shell = new Set([
   "heckmeck.css",
@@ -19,8 +20,7 @@ const shell = new Set([
   "icon-192.png",
   "icon-512.png",
   "icon-maskable-512.png",
-  "apple-touch-icon.png",
-  "Heckmeck_Persian.pdf"
+  "apple-touch-icon.png"
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener("install", event => {
@@ -75,7 +75,7 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   const resource = `${url.origin}${url.pathname}`;
-  if (shell.has(resource)) {
+  if (shell.has(resource) || resource === rulebookUrl) {
     event.respondWith(loadResource(request, resource));
   } else if (pageUrls.has(resource) && (request.mode === "navigate" || resource === appUrl)) {
     event.respondWith(loadResource(request, appUrl));
